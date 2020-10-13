@@ -9,3 +9,7 @@ double j = PI    //又分配一次内存
 const double PAI = 3.14
 double m = PAI   //分配内存
 double n = PAI   //不分配内存</code></pre>
+
+2. static关键字
+
+3. 
