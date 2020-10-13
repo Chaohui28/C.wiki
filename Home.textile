@@ -3,7 +3,8 @@
 2）#define在预处理阶段展开。const在编译运行阶段使用。
 3）#define仅仅是展开，不会分配内存。const会分配内存。
 4）const定义的常量在内存中只有一份拷贝。而#define在内存中有多个拷贝，展开几次就有几个。
-<pre><code>  #define PI 3.14
+<pre><code>
+#define PI 3.14
 double i = PI //分配一次内存
 double j = PI //又分配一次内存
 const double PAI = 3.14
