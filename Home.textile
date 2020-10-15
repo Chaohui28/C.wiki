@@ -12,4 +12,128 @@ double n = PAI   //不分配内存</code></pre>
 
 2. static关键字
 
-3. 
+3. 面对对象思想 object oriented programming
+-面向过程强调的是功能行为，关注的是解决问题需要哪些步骤。（买电脑：确定预算-上网挑选-确定型号-比较不同渠道价格-下单购买）
+-面向对象将功能封装进对象，强调具备了功能的对象，关注的是解决问题需要哪些对象。（买电脑：你有一个熟悉电脑的朋友，你告诉他你的要求，让他帮忙挑选购买）
+面向过程每一个步骤都亲力亲为，而面向对象寻找一个能够完成的对象。
+
+4. 类
+建房子中，类相当于图纸，按照图纸来修建房子，房子相当于实例。
+-属性：对应类中的成员变量
+-行为：对应类中的成员方法
+文字描述时使用名词提炼法构造类。图描述时找相同属性和行为的物体来构造类。
+
+5. 方法
+-对象方法：用对象调用
++类方法：用类调用（某一个功能经常被使用，但不想每次使用都创建对象且开辟存储空间，可以考虑把方法改为类方法，可节省空间提高性能）
+对象方法可以直接访问属性，类方法不可以。
+对象方法中可以直接调用类方法；类方法中可以间接调用对象方法：新建对象（不建议）。
+类方法可以直接调用类方法，对象方法可以直接调用对象方法（self）。
+
+6. 面向对象三大特性
+6.1封装
+屏蔽内部实现的细节，仅对外提供方法及接口。
+可保证数据的安全性，将变化隔离。
+规范：成员变量都需要封装起来。
+类也是封装，封装了成员变量和方法，只提供类的对外接口。
+<pre><code>@interface  Gun : NSObject
+{
+    @public
+    int _bullet;
+}
+-(void)shoot;
+@end
+@implementation Gun
+-(void)shoot{
+    _bullet--;
+    NSLog(@"开了一枪，剩余%i颗子弹",_bullet);
+}
+@end
+int main(int argc, const char * argv[]) {
+    Gun *gun = [Gun new];
+    gun->_bullet = 100;
+    [gun shoot];
+    return 0;
+}</code></pre>
+当成员变量为@public时，用户访问设置成员变量就无任何限制，容易出错。
+所以要将成员变量封装起来，提供给对外set和get的方法。
+<pre><code>@interface  Gun : NSObject
+{
+    int _bullet;
+}
+-(void)shoot;
+-(void)setBullet:(int)bullet;
+-(int)bullet;
+@end
+@implementation Gun
+-(void)shoot{
+    if(_bullet>0){
+    _bullet--;
+        NSLog(@"开了一枪，剩余%i颗子弹",_bullet);
+    }else{
+        NSLog(@"没有子弹了");
+    }
+}
+-(void)setBullet:(int)bullet{
+    if(bullet<0){
+        bullet = 0;
+    }
+    _bullet = bullet;
+}
+-(int)bullet{
+    return _bullet;
+}
+@end
+int main(int argc, const char * argv[]) {
+    Gun *gun = [Gun new];
+    [gun setBullet:-100];
+    [gun shoot];
+    NSLog(@"现有的子弹数为：%i",[gun bullet]);
+    return 0;
+}
+</code></pre>
+
+6.2继承
+
+7. self关键字
+类方法中调用类方法时，对象方法调用对象方法时，使用self关键字。
+如果self在对象方法中，那么self就代表调用当前对象方法的那个对象。
+如果self在类方法中，那么self就代表调用当前类方法的那个类。
+不能在类方法中调用对象方法，也不能在对象方法中调用类方法，只有同种类型才可以。
+总结：只需关注self在什么方法中，如果在类方法就代表当前类，如果在对象方法就代表当前调用该方法的对象。
+<pre><code>#import <Foundation/Foundation.h>
+typedef enum{
+    kFlashLightOpen,
+    kFlashLightClose
+} FlashlightStatus;
+@interface Iphone : NSObject
+{
+    int _cpu;
+}
++(void)cameraWithFlashLightStatus:(FlashlightStatus) status;
+@end
+
+@implementation Iphone
++(void)cameraWithFlashLightStatus:(FlashlightStatus) status{
+    if(status == kFlashLightOpen){
+        //[Iphone openFlashlight];
+        [self openFlashlight];
+    }else{
+        //[Iphone closeFlashlight];
+        [self closeFlashlight];
+    }
+    NSLog(@"拍照");
+}
++(void)openFlashlight{
+    NSLog(@"闪光灯打开");
+}
++(void)closeFlashlight{
+    NSLog(@"闪光灯关闭");
+}
+@end
+
+int main(int argc, const char * argv[]) {
+    [Iphone cameraWithFlashLightStatus:kFlashLightOpen];
+    return 0;
+}
+</code></pre>
