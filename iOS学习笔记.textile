@@ -92,8 +92,43 @@ int main(int argc, const char * argv[]) {
     return 0;
 }
 </code></pre>
-
 6.2继承
+根类NSObject
+只要子类继承了父类，子类就拥有了父类所有的属性和方法（对象方法和类方法）
+<pre><code>@interface Phone:NSObject
+{
+    int _cpu;
+}
+-(void)callWithNumber:(NSString *)number;
+-(void)sendMessageWithNumber:(NSString *)number andContent:(NSString *)content;
+@end
+@implementation Phone
+-(void)callWithNumber:(NSString *)number{
+    NSLog(@"打电话给%@",number);
+}
+-(void)sendMessageWithNumber:(NSString *)number andContent:(NSString *)content{
+    NSLog(@"发短信给%@,内容是%@",number,content);
+}
+@end
+
+@interface Iphone : Phone
+@end
+@implementation Iphone
+@end
+
+@interface Android : Phone
+@end
+@implementation Android
+@end
+
+int main(int argc, const char * argv[]) {
+    Iphone *myIphone = [Iphone new];
+    [myIphone callWithNumber:@"12345"];
+    
+    Android *myAndroid = [Android new];
+    [myAndroid callWithNumber:@"54321"];
+    return 0;
+}</code></pre>
 
 7. self关键字
 类方法中调用类方法时，对象方法调用对象方法时，使用self关键字。
