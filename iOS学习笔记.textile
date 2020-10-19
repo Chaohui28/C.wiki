@@ -172,3 +172,49 @@ int main(int argc, const char * argv[]) {
     return 0;
 }
 </code></pre>
+
+8. Category分类
+不修改原有类的基础上，为这个类扩充一些方法，一个庞大的类可以分模块开发，有利于团队合作。
+但分类不能添加属性，可以访问原有类.h中的属性。
+如果分类中有和原有类同名的方法，会调用分类中的方法，相当于原有类的方法失效。方法调用顺序：分类 - 本类 - 父类
+<pre><code>//分类的声明
+@interface ClassName (CategoryName)
+NewMethod; 
+@end
+//分类的实现
+@implementation ClassName(CategoryName)
+NewMethod;
+@end
+</code></pre>
+
+9. Class Extension类扩展/匿名分类
+Extension是Category的一个特例，即没有名字的分类。可以为某个类扩充一些私有的成员变量和方法。
+<pre><code>@interface 类名()
+@end</code></pre>
+
+10. 定义私有属性和私有方法
+(1)将属性和方法直接写在.m文件中，.h文件中不写
+(2)利用class extension
+
+11. Block
+block是iOS中一种比较特殊的数据类型，用来保存某一段代码，可以在恰当的时间再取出来调用，功能类似于函数和方法。
+类似于C语言中指向函数的指针。指向函数的指针保存的是地址，block保存的是代码。
+<pre><code>返回值类型(^block变量名)(形参列表) = ^(形参列表){
+};</code></pre>
+利用typedef给block起别名
+<pre><code>typedef int(^caculateBlock)(int,int);
+
+int main(int argc, const char * argv[]) {
+    
+    caculateBlock sumBlock = ^(int value1,int value2){
+        return value1 + value2;
+    };
+    caculateBlock minusBlock = ^(int value1,int value2){
+        return value1 - value2;
+    };
+    NSLog(@"sum is %i",sumBlock(20,10));
+    NSLog(@"minus is %i",minusBlock(20,10));
+    return 0;
+}</code></pre>
+
+12. 
