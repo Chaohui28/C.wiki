@@ -203,9 +203,7 @@ block是iOS中一种比较特殊的数据类型，用来保存某一段代码，
 };</code></pre>
 利用typedef给block起别名
 <pre><code>typedef int(^caculateBlock)(int,int);
-
 int main(int argc, const char * argv[]) {
-    
     caculateBlock sumBlock = ^(int value1,int value2){
         return value1 + value2;
     };
@@ -217,4 +215,25 @@ int main(int argc, const char * argv[]) {
     return 0;
 }</code></pre>
 
-12. 
+12. Protocol协议
+protocol用来声明一些方法，但不能声明属性。
+<pre><code>@protocol 协议名称<遵守的协议，默认是NSObject>
+//方法声明列表
+@end</code></pre>
+类遵守一个或多个协议，只要遵守了就相当于拥有了Protocol的所有方法声明。
+协议也可以遵守协议，NSObject是基协议。
+<pre><code>@interface 类名 : 父类 <协议名称1，协议名称2...>
+@end</code></pre>
+协议和继承的区别：
+1) 继承之后默认就有实现，而protocol只有声明没有实现。
+2) 相同类型的类可以使用继承，而不同类型的类只能使用protocol。
+3) protocol可以用于存储方法的声明，可以将多个类中共同的方法抽取出来，让这些类遵循相同的协议即可。
+协议中有两个关键字可以控制方法是否是必须实现的：
+@required：这个方法必须要实现（不实现的话编译器会发出警告）（默认是required）
+@optional：这个方法可以选择实现
+
+13. delegate代理
+
+14. Foundation框架
+14.1 NSString
+创建 
