@@ -15,6 +15,6 @@
 使用基础的UIViewController管理多个UIView，也可以负责不同页面的切换。
 
 4. UITabBarController
-负责管理多个ViewController的切换，通过点击底部对应按钮，选中对应需要展示的ViewController
+负责管理多个UIViewController的切换，通过点击底部对应按钮，选中对应需要展示的UIViewController
 
 5. 
