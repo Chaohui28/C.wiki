@@ -17,4 +17,6 @@
 4. UITabBarController
 负责管理多个UIViewController的切换，通过点击底部对应按钮，选中对应需要展示的UIViewController
 
-5. 
+5. UINavigationController
+通过栈来管理页面间的跳转，通常只展示栈顶页面，操作包括Push/Pop
+
